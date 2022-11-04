@@ -5,7 +5,7 @@ public class Set {
 
     // default constructor. construct an empty set
     public Set() {
-        setA.toArray();
+        setA.toArray().toString();
         
     } // 여긴 뭘 적어야 하는거지?
 
@@ -32,18 +32,18 @@ public class Set {
     }
 
     // deletes the number from the set
-    public void delete(int num) {
-        if(isElement(num) == true) {
-            setA.remove(num);
-        }
-        else
-            System.out.println("Error : " + num + " is not an element.");
-    }
+    // public void delete(int num) {
+    //     if(isElement(num) == true) {
+    //         setA.remove(num);
+    //     }
+    //     else
+    //         System.out.println("Error : " + num + " is not an element.");
+    // }
 
-    // // returns true if the number is an element of the set
-    public boolean isElement(int num) {
+    // // // returns true if the number is an element of the set
+    // public boolean isElement(int num) {
         
-    }
+    // }
 
     // // returns true if "this" is a subset of "s"
     // public boolean isSubset(Set s) { }
