@@ -1,16 +1,19 @@
 import java.util.ArrayList;
+import java.util.List;
 
 // 각 메소드마다 exception catch를 해야하나?
-// int형이 아닌 자료가 매개변수로 넘어간다든가
+// int형이 아닌 자료가 매개변수로 넘어간다든가 할 경우
+// IndexOutOfBoundException
 
 public class Set {
-    ArrayList<Integer> setA = new ArrayList<Integer>();
+    List<Integer> setA = new ArrayList<Integer>();
+    Integer[] array = setA.toArray(new Integer[0]);
+    
 
     // default constructor. construct an empty set
     public Set() {
-        // setA.toArray().toString();
-        // problem - not returning as array
         
+        // problem - not returning as array
     }
 
     // constructs a set with initial elements
@@ -27,7 +30,7 @@ public class Set {
 
     // returns the number of elements
     public int count() {
-        return setA.toArray().length;
+        return setA.toArray().length; // 얘는 왜 toArray가 됨?
     }
 
     // inserts a number into the set
@@ -40,12 +43,12 @@ public class Set {
     }
 
     // deletes the number from the set
-    public void delete(int num) {
+    public void delete(int num) { // 인덱스로 넘어옴??
         if(isElement(num) == true) {
             setA.remove(num);
         }
         else
-            System.out.println("Error : " + num + " is not an element.");
+            System.out.println(isElement(num));
     }
 
     // returns true if the number is an element of the set
@@ -79,5 +82,5 @@ public class Set {
 
     // returns the string of the set in {...} notation
     // {1, 2, 3}, {}
-    // public String toString() { }
+    // public String toString() {}
 }
