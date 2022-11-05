@@ -9,6 +9,7 @@ public class SetDemo {
         System.out.println("A = " + a);
         System.out.println("A has " + a.count() +" elements.");
         System.out.println("B = " + b);
+        System.out.println("5 is an element of A : " + a.isElement(5));
 
     }
 }
