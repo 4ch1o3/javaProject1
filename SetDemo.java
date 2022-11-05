@@ -11,5 +11,5 @@ public class SetDemo {
         System.out.println("B = " + b);
         System.out.println("5 is an element of A : " + a.isElement(5));
 
-    }
-}
+    } // main
+} 
