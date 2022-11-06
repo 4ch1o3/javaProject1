@@ -2,7 +2,7 @@ public class SetDemo {
     public static void main(String[] args) {
         Set a = new Set(2, 3);
 
-        Set b = new Set(a);
+        Set b = new Set(a); // not working
 
         System.out.println("A = " + a.toString());
         System.out.println("A has " + a.count() +" elements.");
@@ -19,5 +19,9 @@ public class SetDemo {
         a.insert(2);
         a.insert(3);
         System.out.println("A has " + a.count() +" elements.");
+
+        b.insert(2);
+        b.insert(3);
+        System.out.println("B is equal to A?" + b.equals(a));
     } // main
 } 

@@ -60,12 +60,20 @@ public class Set {
     }
 
     // returns true if "this" is a subset of "s"
-    // public boolean isSubset(Set s) {
-        // contain 반복문 돌리기?
-    // }
+    public boolean isSubset(Set s) {
+        boolean tf = false;
+        for(Integer i : setA) {
+            // 처리 어케할거임?
+        }
+        return tf;
+    }
     
-    // // returns true if the two sets "this" and "s" have the same elements
-    // public boolean isEqual(Set s) { }
+    // returns true if the two sets "this" and "s" have the same elements
+    public boolean isEqual(Set s) { // equals 메소드 사용 불가
+        boolean tf;
+        // 
+        return tf;
+    }
 
     // // returns the union of the sets "this" and "s"
     // public Set union(Set s) { }
@@ -84,8 +92,9 @@ public class Set {
     
     public String toString() {
         String setStr = setA.toString();
-        
-        return setStr;
-        
+        String temp1 = setStr.replace("[", "{");
+        String temp2 = temp1.replace("]", "}");
+        String setString = temp2;
+        return setString;        
     }
 }
