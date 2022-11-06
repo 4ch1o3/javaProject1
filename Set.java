@@ -1,20 +1,15 @@
 import java.util.ArrayList;
-import java.util.List;
 
 // 각 메소드마다 exception catch를 해야하나?
 // int형이 아닌 자료가 매개변수로 넘어간다든가 할 경우
-// IndexOutOfBoundException
 
 public class Set {
-    List<Integer> setA = new ArrayList<Integer>();
+    ArrayList<Integer> setA = new ArrayList<Integer>();
     Integer[] array = setA.toArray(new Integer[0]);
     
 
     // default constructor. construct an empty set
-    public Set() {
-        
-        // problem - not returning as array
-    }
+    public Set() { }
 
     // constructs a set with initial elements
     public Set(int... nums) {
@@ -26,7 +21,9 @@ public class Set {
     public Set(Set s) { }
 
     // removes all the elements
-    public void empty() { }
+    public void empty() {
+        setA.clear();
+    }
 
     // returns the number of elements
     public int count() {
@@ -39,22 +36,22 @@ public class Set {
             return;
         else
             setA.add(num);
-            // num이 기존에 없던 원소일 경우만 추가
+            // adds only if num is not a element of the set
     }
 
     // deletes the number from the set
-    public void delete(int num) { // 인덱스로 넘어옴??
+    public void delete(int num) { // num is an index
         if(isElement(num) == true) {
-            setA.remove(num);
+            setA.remove(Integer.valueOf(num)); // removes num-th value
         }
         else
-            System.out.println(isElement(num));
+            System.out.println(num + " is not an element of this set");
     }
 
     // returns true if the number is an element of the set
     public boolean isElement(int num) {
         boolean tf;
-        if(setA.contains(num))
+        if(setA.contains(num)) // checks if the set has the value
             tf = true;
         else
             tf = false;
@@ -62,8 +59,10 @@ public class Set {
         return tf;
     }
 
-    // // returns true if "this" is a subset of "s"
-    // public boolean isSubset(Set s) { } // string으로 바꾸고 substring 활용?
+    // returns true if "this" is a subset of "s"
+    // public boolean isSubset(Set s) {
+        // contain 반복문 돌리기?
+    // }
     
     // // returns true if the two sets "this" and "s" have the same elements
     // public boolean isEqual(Set s) { }
@@ -82,5 +81,11 @@ public class Set {
 
     // returns the string of the set in {...} notation
     // {1, 2, 3}, {}
-    // public String toString() {}
+    
+    public String toString() {
+        String setStr = setA.toString();
+        
+        return setStr;
+        
+    }
 }
