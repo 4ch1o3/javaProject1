@@ -2,62 +2,63 @@ import java.util.ArrayList;
 
 // 각 메소드마다 exception catch를 해야하나?
 // int형이 아닌 자료가 매개변수로 넘어간다든가 할 경우
-// ArrayList 내부의 값을 접근하는 메소드 필요
-
 
 public class Set {
-    ArrayList<Integer> set = new ArrayList<Integer>();
-    // Integer[] array = set.toArray(new Integer[0]);
+    ArrayList<Integer> elements = new ArrayList<Integer>();
     
+    // default constructor. construct an empty elements
+    public Set() { }
 
-    // default constructor. construct an empty set
-    // public Set() {
-    //     this.set.
-    // }
-
-    // constructs a set with initial elements
+    // constructs a elements with initial elements
     public Set(int... nums) {
         for(int num : nums)
-            this.set.add(num);
+            this.elements.add(num);
+        System.out.println("int");
     }
 
     // copy constructor
     public Set(Set s) {
-        
+        this.elements = s.elements;
+        System.out.println("set");
+    }
+
+    // indexoutofbound exception catch ??
+    public int access(int n) { // access to the element in n-th 
+        return this.elements.get(n);
     }
 
     // removes all the elements
     public void empty() {
-        set.clear();
+        elements.clear();
     }
 
     // returns the number of elements
     public int count() {
-        return set.toArray().length; // 얘는 왜 toArray가 됨?
+        return elements.toArray().length;
     }
 
-    // inserts a number into the set
+    // inserts a number into the elements
     public void insert(int num) {
-        if(set.contains(num))
+        if(elements.contains(num))
             return;
         else
-            set.add(num);
-            // adds only if num is not a element of the set
+            elements.add(num);
+            // adds only if num is not a element of the elements
     }
 
-    // deletes the number from the set
+    // deletes the number from the elements
     public void delete(int num) { // num is an index
         if(isElement(num) == true) {
-            set.remove(Integer.valueOf(num)); // removes num-th value
+            elements.remove(Integer.valueOf(num)); // removes num-th value
         }
         else
-            System.out.println(num + " is not an element of this set");
+            System.out.println(num + " is not an element of this elements");
     }
 
-    // returns true if the number is an element of the set
+    // returns true if the number is an element of the elements
     public boolean isElement(int num) {
         boolean tf;
-        if(set.contains(num)) // checks if the set has the value
+        if(elements.contains(num)) // checks if the elements has the value
             tf = true;
         else
             tf = false;
@@ -65,22 +66,30 @@ public class Set {
         return tf;
     }
 
-    //returns true if "this" is a subset of "s"
+    // returns true if "this" is a subset of "s"
     public boolean isSubset(Set s) {
         boolean tf = false;
-        
+        for(int i=0; i<elements.toArray().length; i++)
+        {
+
+        }
         return tf;
     }
     
     // returns true if the two sets "this" and "s" have the same elements
-    public boolean isEqual(Set s) { // equals 메소드 사용 불가
+    // 
+    public boolean isEqual(Set s) {
         boolean tf = false;
-        for (int i=0; i<set.toArray().length; i++) 
+        for (int i=0; i<elements.toArray().length; i++) 
         {
-            // if(this.isElement(i) == ); {
-            //     tf = true;
-            //     continue;
-            // }
+            if(this.access(i) == s.elements.get(i)) {
+                tf = true;
+                continue;
+            }
+            else {
+                tf = false;
+                break;
+            }
         }
 
         return tf;
@@ -100,7 +109,7 @@ public class Set {
         return aib;
     }
 
-    // returns the set difference "this-s"
+    // returns the elements difference "this-s"
     public Set subtract(Set s) {
         Set aminb = new Set();
         //
@@ -114,13 +123,13 @@ public class Set {
         return asymdb;
     } // aub - aib
 
-    // returns the string of the set in {...} notation
+    // returns the string of the elements in {...} notation
     // {1, 2, 3}, {}
     public String toString() {
-        String setStr = set.toString();
+        String setStr = elements.toString();
         String temp1 = setStr.replace("[", "{");
         String temp2 = temp1.replace("]", "}");
-        // replaces [ and ] to { and }, to show as a set notation
+        // replaces [ and ] to { and }, to show as a elements notation
         String setString = temp2;
         return setString;        
     }
