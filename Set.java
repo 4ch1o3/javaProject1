@@ -2,24 +2,28 @@ import java.util.ArrayList;
 
 // 각 메소드마다 exception catch를 해야하나?
 // int형이 아닌 자료가 매개변수로 넘어간다든가 할 경우
+// ArrayList 내부의 값을 접근하는 메소드 필요
+
 
 public class Set {
     ArrayList<Integer> set = new ArrayList<Integer>();
-    Integer[] array = set.toArray(new Integer[0]);
+    // Integer[] array = set.toArray(new Integer[0]);
     
 
     // default constructor. construct an empty set
-    public Set() { }
+    // public Set() {
+    //     this.set.
+    // }
 
     // constructs a set with initial elements
     public Set(int... nums) {
         for(int num : nums)
-            set.add(num);
+            this.set.add(num);
     }
 
     // copy constructor
     public Set(Set s) {
-        s = new Set();
+        
     }
 
     // removes all the elements
@@ -64,16 +68,21 @@ public class Set {
     //returns true if "this" is a subset of "s"
     public boolean isSubset(Set s) {
         boolean tf = false;
-        // for(Integer i : set) {
-            // 처리 어케할거임?
-        // }
+        
         return tf;
     }
     
     // returns true if the two sets "this" and "s" have the same elements
     public boolean isEqual(Set s) { // equals 메소드 사용 불가
         boolean tf = false;
-        // 
+        for (int i=0; i<set.toArray().length; i++) 
+        {
+            // if(this.isElement(i) == ); {
+            //     tf = true;
+            //     continue;
+            // }
+        }
+
         return tf;
     }
 
@@ -107,7 +116,6 @@ public class Set {
 
     // returns the string of the set in {...} notation
     // {1, 2, 3}, {}
-    
     public String toString() {
         String setStr = set.toString();
         String temp1 = setStr.replace("[", "{");
