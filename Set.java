@@ -4,8 +4,8 @@ import java.util.ArrayList;
 // int형이 아닌 자료가 매개변수로 넘어간다든가 할 경우
 
 public class Set {
-    ArrayList<Integer> setA = new ArrayList<Integer>();
-    Integer[] array = setA.toArray(new Integer[0]);
+    ArrayList<Integer> set = new ArrayList<Integer>();
+    Integer[] array = set.toArray(new Integer[0]);
     
 
     // default constructor. construct an empty set
@@ -14,35 +14,37 @@ public class Set {
     // constructs a set with initial elements
     public Set(int... nums) {
         for(int num : nums)
-            setA.add(num);
+            set.add(num);
     }
 
     // copy constructor
-    public Set(Set s) { }
+    public Set(Set s) {
+        s = new Set();
+    }
 
     // removes all the elements
     public void empty() {
-        setA.clear();
+        set.clear();
     }
 
     // returns the number of elements
     public int count() {
-        return setA.toArray().length; // 얘는 왜 toArray가 됨?
+        return set.toArray().length; // 얘는 왜 toArray가 됨?
     }
 
     // inserts a number into the set
     public void insert(int num) {
-        if(setA.contains(num))
+        if(set.contains(num))
             return;
         else
-            setA.add(num);
+            set.add(num);
             // adds only if num is not a element of the set
     }
 
     // deletes the number from the set
     public void delete(int num) { // num is an index
         if(isElement(num) == true) {
-            setA.remove(Integer.valueOf(num)); // removes num-th value
+            set.remove(Integer.valueOf(num)); // removes num-th value
         }
         else
             System.out.println(num + " is not an element of this set");
@@ -51,7 +53,7 @@ public class Set {
     // returns true if the number is an element of the set
     public boolean isElement(int num) {
         boolean tf;
-        if(setA.contains(num)) // checks if the set has the value
+        if(set.contains(num)) // checks if the set has the value
             tf = true;
         else
             tf = false;
@@ -59,41 +61,58 @@ public class Set {
         return tf;
     }
 
-    // returns true if "this" is a subset of "s"
+    //returns true if "this" is a subset of "s"
     public boolean isSubset(Set s) {
         boolean tf = false;
-        for(Integer i : setA) {
+        // for(Integer i : set) {
             // 처리 어케할거임?
-        }
+        // }
         return tf;
     }
     
     // returns true if the two sets "this" and "s" have the same elements
     public boolean isEqual(Set s) { // equals 메소드 사용 불가
-        boolean tf;
+        boolean tf = false;
         // 
         return tf;
     }
 
-    // // returns the union of the sets "this" and "s"
-    // public Set union(Set s) { }
+    // returns the union of the sets "this" and "s"
+    public Set union(Set s) {
+        Set aub = new Set();
+        //
+        return aub;
+    }
 
-    // // returns the intersection of the sets "this" and "s"
-    // public Set intersection(Set s) { }
+    // returns the intersection of the sets "this" and "s"
+    public Set intersection(Set s) { 
+        Set aib = new Set();
+        //
+        return aib;
+    }
 
-    // // returns the set difference "this-s"
-    // public Set subtract(Set s) { }
+    // returns the set difference "this-s"
+    public Set subtract(Set s) {
+        Set aminb = new Set();
+        //
+        return aminb;
+    }
 
-    // // returns the symmetric difference of "this" and "s"
-    // public Set symmDiff(Set s) { }
+    // returns the symmetric difference of "this" and "s"
+    public Set symmDiff(Set s) {
+        Set asymdb = new Set();
+        //
+        return asymdb;
+    } // aub - aib
 
     // returns the string of the set in {...} notation
     // {1, 2, 3}, {}
     
     public String toString() {
-        String setStr = setA.toString();
+        String setStr = set.toString();
         String temp1 = setStr.replace("[", "{");
         String temp2 = temp1.replace("]", "}");
+        // replaces [ and ] to { and }, to show as a set notation
         String setString = temp2;
         return setString;        
     }

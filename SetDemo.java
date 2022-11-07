@@ -22,6 +22,6 @@ public class SetDemo {
 
         b.insert(2);
         b.insert(3);
-        System.out.println("B is equal to A?" + b.equals(a));
+        System.out.println("B is equal to A? " + b.equals(a));
     } // main
 } 
