@@ -13,13 +13,11 @@ public class Set {
     public Set(int... nums) {
         for(int num : nums)
             this.elements.add(num);
-        System.out.println("int");
-    }
+        }
 
     // copy constructor
-    public Set(Set s) {
+    public Set(Set s) { // need fix
         this.elements = s.elements;
-        System.out.println("set");
     }
 
     // indexoutofbound exception catch ??
@@ -50,9 +48,10 @@ public class Set {
     public void delete(int num) { // num is an index
         if(isElement(num) == true) {
             elements.remove(Integer.valueOf(num)); // removes num-th value
+            System.out.println("Deleted "+num+". Now the elements are "+this);
         }
         else
-            System.out.println(num + " is not an element of this elements");
+            System.out.println(num + " is not an element of this set.");
     }
 
     // returns true if the number is an element of the elements
@@ -72,30 +71,13 @@ public class Set {
         // initialize as false to stop at the point that tf becomes true
         if(this.count() == 0)
             tf = true; // an empty set is a subset of every set
-        // else if(this.isEqual(s) == true) // an equal set is a subset of the set
-        //     tf = true;
-        // 굳이 필요하지 않은 부분인듯
         else { // if "this" is not empty and inequal to "s" at the same time
             for(int i=0; i<this.elements.toArray().length; i++)
             {
-                for(int j=0; j<s.elements.toArray().length; j++)
-                {
-                    if(this.elements.get(i) != s.elements.get(j)) {
-                        tf = false;
-                        continue;
-                    }
-                    else {
-                        tf = true;
-                        break;
-                    }
-                    // compare the element values regardless of the order
-                }
-                if(tf == true)
-                    continue; // keeps checking the other elements
-                else
-                    break; // the comparing set has inequal value         
-            }
-        } // isEqual의 else와 똑같은데, 줄일 수 있는 방법이 없나?
+                if(s.isElement(this.elements.get(i)) == true)
+                    tf = true;
+            } // subset when every element of "this" is also element of "s"     
+    }
         return tf;
     }
     
@@ -103,7 +85,6 @@ public class Set {
     public boolean isEqual(Set s) {
         boolean tf = true;
         // initialize as true to stop at the point that tf becomes false
-        System.out.println(this.elements.toArray().length+","+s.elements.toArray().length);
         if(this.elements.toArray().length != s.elements.toArray().length)
             tf = false;
             // if the length of sets are different, they cannot be equal
@@ -134,30 +115,41 @@ public class Set {
     public Set union(Set s) {
         Set aub = new Set();
         // saves the result in aub.elements (ArrayList<Integer>)
-
+        for(int i=0; i<this.elements.toArray().length; i++)
+            aub.insert(this.elements.get(i));
+        for(int i=0; i<s.elements.toArray().length; i++)
+            aub.insert(s.elements.get(i));
         return aub;
     }
 
     // returns the intersection of the sets "this" and "s"
     public Set intersection(Set s) { 
         Set aib = new Set();
-        //
+        // saves the result in aib.elements (ArrayList<Integer>)
+        for(int i=0; i<s.elements.toArray().length; i++) {
+            if(this.isElement(s.elements.get(i)))
+                aib.insert(s.elements.get(i));
+            }
         return aib;
     }
 
     // returns the elements difference "this-s"
     public Set subtract(Set s) {
         Set aminb = new Set();
-        //
+        // saves the result in aminb.elements (ArrayList<Integer>)
+        // a (or b) - aib
+        
         return aminb;
     }
 
     // returns the symmetric difference of "this" and "s"
     public Set symmDiff(Set s) {
         Set asymdb = new Set();
-        //
+        // saves the result in asymdb.elements (ArrayList<Integer>)
+        // aub - aib
+
         return asymdb;
-    } // aub - aib
+    }
 
     // returns the string of the elements in {...} notation
     // {1, 2, 3}, {}
