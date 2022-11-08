@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.math.*;
 
 public class Set {
     ArrayList<Integer> elements = new ArrayList<Integer>();
@@ -78,8 +77,12 @@ public class Set {
         else { // if "this" is not empty and inequal to "s" at the same time
             for(int i=0; i<this.elements.toArray().length; i++)
             {
-                if(s.isElement(this.elements.get(i)) == true)
+                if(s.isElement(this.elements.get(i)) != true) {
+                    tf = false;
+                }
+                else {
                     tf = true;
+                }
             } // subset when every element of "this" is also element of "s"     
     }
         return tf;
