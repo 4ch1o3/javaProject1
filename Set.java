@@ -1,7 +1,5 @@
 import java.util.ArrayList;
-
-// 각 메소드마다 exception catch를 해야하나?
-// int형이 아닌 자료가 매개변수로 넘어간다든가 할 경우
+import java.math.*;
 
 public class Set {
     ArrayList<Integer> elements = new ArrayList<Integer>();
@@ -16,12 +14,19 @@ public class Set {
         }
 
     // copy constructor
-    public Set(Set s) { // need fix
-        this.elements = s.elements;
+    public Set(Set s) {
+        this.elements = (ArrayList<Integer>) s.elements.clone();
     }
 
     // indexoutofbound exception catch ??
-    public int access(int n) { // access to the element in n-th 
+    public int access(int n) { // access to the element in n-th
+        try {
+            this.elements.get(n);
+        }
+        catch (IndexOutOfBoundsException e) {
+            System.out.println("Error : The set doesn't have enough elements.");
+            return Integer.MIN_VALUE;
+        }
         return this.elements.get(n);
     }
 
@@ -48,7 +53,6 @@ public class Set {
     public void delete(int num) { // num is an index
         if(isElement(num) == true) {
             elements.remove(Integer.valueOf(num)); // removes num-th value
-            System.out.println("Deleted "+num+". Now the elements are "+this);
         }
         else
             System.out.println(num + " is not an element of this set.");
@@ -114,7 +118,6 @@ public class Set {
     // returns the union of the sets "this" and "s"
     public Set union(Set s) {
         Set aub = new Set();
-        // saves the result in aub.elements (ArrayList<Integer>)
         for(int i=0; i<this.elements.toArray().length; i++)
             aub.insert(this.elements.get(i));
         for(int i=0; i<s.elements.toArray().length; i++)
@@ -125,9 +128,8 @@ public class Set {
     // returns the intersection of the sets "this" and "s"
     public Set intersection(Set s) { 
         Set aib = new Set();
-        // saves the result in aib.elements (ArrayList<Integer>)
         for(int i=0; i<s.elements.toArray().length; i++) {
-            if(this.isElement(s.elements.get(i)))
+            if(this.isElement(s.elements.get(i)) == true)
                 aib.insert(s.elements.get(i));
             }
         return aib;
@@ -136,20 +138,28 @@ public class Set {
     // returns the elements difference "this-s"
     public Set subtract(Set s) {
         Set aminb = new Set();
-        // saves the result in aminb.elements (ArrayList<Integer>)
-        // a (or b) - aib
-        
+        ArrayList<Integer> a = (ArrayList<Integer>) this.elements.clone();
+        ArrayList<Integer> b = (ArrayList<Integer>) this.intersection(s).elements.clone(); 
+        // System.out.println("intersection = " + this.intersection(s));
+        for(int i=0; i<b.toArray().length; i++) {
+            a.remove(b.get(i));
+        }
+        aminb.elements = a;
         return aminb;
     }
 
     // returns the symmetric difference of "this" and "s"
     public Set symmDiff(Set s) {
         Set asymdb = new Set();
-        // saves the result in asymdb.elements (ArrayList<Integer>)
-        // aub - aib
-
+        ArrayList<Integer> a = (ArrayList<Integer>) this.union(s).elements.clone();
+        ArrayList<Integer> b = (ArrayList<Integer>) this.intersection(s).elements.clone(); 
+        
+        for(int i=0; i<b.toArray().length; i++) {
+            a.remove(b.get(i));
+        }
+        asymdb.elements = a;
         return asymdb;
-    }
+    } // aub - aib
 
     // returns the string of the elements in {...} notation
     // {1, 2, 3}, {}
@@ -159,6 +169,6 @@ public class Set {
         String temp2 = temp1.replace("]", "}");
         // replaces [ and ] to { and }, to show as a elements notation
         String setString = temp2;
-        return setString;        
+        return setString;
     }
 }
