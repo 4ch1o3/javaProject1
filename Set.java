@@ -69,36 +69,72 @@ public class Set {
     // returns true if "this" is a subset of "s"
     public boolean isSubset(Set s) {
         boolean tf = false;
-        for(int i=0; i<elements.toArray().length; i++)
-        {
-
-        }
+        // initialize as false to stop at the point that tf becomes true
+        if(this.count() == 0)
+            tf = true; // an empty set is a subset of every set
+        // else if(this.isEqual(s) == true) // an equal set is a subset of the set
+        //     tf = true;
+        // 굳이 필요하지 않은 부분인듯
+        else { // if "this" is not empty and inequal to "s" at the same time
+            for(int i=0; i<this.elements.toArray().length; i++)
+            {
+                for(int j=0; j<s.elements.toArray().length; j++)
+                {
+                    if(this.elements.get(i) != s.elements.get(j)) {
+                        tf = false;
+                        continue;
+                    }
+                    else {
+                        tf = true;
+                        break;
+                    }
+                    // compare the element values regardless of the order
+                }
+                if(tf == true)
+                    continue; // keeps checking the other elements
+                else
+                    break; // the comparing set has inequal value         
+            }
+        } // isEqual의 else와 똑같은데, 줄일 수 있는 방법이 없나?
         return tf;
     }
     
     // returns true if the two sets "this" and "s" have the same elements
-    // 
     public boolean isEqual(Set s) {
-        boolean tf = false;
-        for (int i=0; i<elements.toArray().length; i++) 
-        {
-            if(this.access(i) == s.elements.get(i)) {
-                tf = true;
-                continue;
-            }
-            else {
-                tf = false;
-                break;
+        boolean tf = true;
+        // initialize as true to stop at the point that tf becomes false
+        System.out.println(this.elements.toArray().length+","+s.elements.toArray().length);
+        if(this.elements.toArray().length != s.elements.toArray().length)
+            tf = false;
+            // if the length of sets are different, they cannot be equal
+        else {
+            for(int i=0; i<this.elements.toArray().length; i++)
+            {
+                for(int j=0; j<s.elements.toArray().length; j++)
+                {
+                    if(this.elements.get(i) != s.elements.get(j)) {
+                        tf = false;
+                        continue;
+                    }
+                    else {
+                        tf = true;
+                        break;
+                    } // compare the element values regardless of the order
+                }
+                if(tf == true)
+                    continue; // keeps checking the other elements
+                else
+                    break; // the comparing set has inequal value         
             }
         }
-
         return tf;
     }
 
     // returns the union of the sets "this" and "s"
     public Set union(Set s) {
         Set aub = new Set();
-        //
+        // saves the result in aub.elements (ArrayList<Integer>)
+
         return aub;
     }
 
